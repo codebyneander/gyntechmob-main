@@ -2,6 +2,7 @@ import { Switch, Route, Router as WouterRouter } from 'wouter'
 import HomePage from '@/pages/Home'
 import PortfolioPage from '@/pages/Portfolio'
 import NotFound from '@/pages/not-found'
+import WhatsAppButton from '@/components/WhatsAppButton'
 
 function Router() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
   return (
     <WouterRouter>
       <Router />
+      <WhatsAppButton />
     </WouterRouter>
   )
 }
