@@ -268,98 +268,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── About ────────────────────────────────────────── */}
-      <section id="sobre" className="py-20 sm:py-28 md:py-32">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start md:items-center">
-            <div>
-              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] mb-8" style={{ letterSpacing: '-0.025em' }}>
-                Da Inspeção Elétrica à Integração Completa do Seu Ecossistema de Carga.
-              </h2>
-              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
-                <Button className="rounded-full h-12 px-8 text-sm font-semibold">
-                  Saiba Mais
-                </Button>
-              </a>
-            </div>
-            <div className="space-y-5 text-base sm:text-lg text-gray-400 leading-relaxed">
-              <p>
-                Conheça <strong className="text-white font-semibold">Elias Maximiano Barbo</strong>, fundador da GYNTECH ELÉTRICA MOB.
-                Em um mercado inundado por eletricistas novatos seduzidos pela tendência dos VEs, Elias traz o peso de
-                mais de <strong className="text-white font-semibold">20 anos de experiência</strong> incontestável na execução
-                rigorosa de obras e manutenções elétricas de altíssima complexidade.
-              </p>
-              <p>
-                Não nos limitamos a pendurar um carregador na parede da sua garagem — nós inspecionamos o quadro de
-                força primário, calculamos as quedas de tensão operacionais e garantimos que o sistema atue como um
-                ecossistema seguro e perfeitamente integrado à sua moradia.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── Timeline ─────────────────────────────────────── */}
-      <section className="pb-20 sm:pb-28 md:pb-32">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="mb-10 flex justify-between items-end border-b border-white/10 pb-6">
-            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold">
-              Como Funciona — Do Primeiro Contato à Recarga
-            </h3>
-            <span className="text-[#4ADE80] hidden md:block text-sm">Processo Simplificado</span>
-          </div>
-
-          <div className="space-y-3">
-            {steps.map((step, i) => (
-              <div
-                key={i}
-                className="group grid grid-cols-[auto_1fr] md:grid-cols-12 gap-x-5 gap-y-1 items-start md:items-center p-5 sm:p-6 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
-              >
-                <div className="font-mono text-[#4ADE80] text-base md:col-span-2 row-span-2 md:row-span-1 pt-0.5 md:pt-0">{step.n}</div>
-                <div className="text-gray-500 text-xs md:text-sm md:col-span-2 order-last md:order-none col-start-2">
-                  {step.label}
-                </div>
-                <div className="text-base sm:text-lg md:text-xl font-semibold md:col-span-4 col-start-2">
-                  {step.role}
-                </div>
-                <div className="text-gray-400 text-xs sm:text-sm md:col-span-2 col-start-2 md:col-start-auto">
-                  {step.detail}
-                </div>
-                <div className="text-gray-500 text-xs sm:text-sm md:text-right md:col-span-2 col-start-2 md:col-start-auto">
-                  {step.loc}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Services ─────────────────────────────────────── */}
-      <section id="serviços" className="py-20 sm:py-28 md:py-32 bg-[#0f0f0f]">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="max-w-3xl mb-12 md:mb-16">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08]" style={{ letterSpacing: '-0.025em' }}>
-              Especialização Modular: Soluções Para Cada Cenário de Carga — Simples
-            </h2>
-          </div>
-
-          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
-            {services.map(({ Icon, title, desc }, i) => (
-              <div
-                key={i}
-                className="p-7 sm:p-8 rounded-3xl border border-white/5 bg-[#141414] hover:border-[#4ADE80]/30 transition-colors group"
-              >
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#1f1f1f] flex items-center justify-center mb-5 sm:mb-6 group-hover:bg-[#4ADE80]/10 transition-colors">
-                  <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#4ADE80]" />
-                </div>
-                <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">{title}</h3>
-                <p className="text-gray-400 leading-relaxed text-sm sm:text-base">{desc}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* ── Portfolio ────────────────────────────────────── */}
       <section id="projetos" className="py-20 sm:py-28 md:py-32">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -411,6 +319,101 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ── Testimonials ─────────────────────────────────── */}
+      <Testimonials />
+
+      {/* ── About ────────────────────────────────────────── */}
+      <section id="sobre" className="py-20 sm:py-28 md:py-32">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid md:grid-cols-2 gap-12 md:gap-16 items-start md:items-center">
+            <div>
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08] mb-8" style={{ letterSpacing: '-0.025em' }}>
+                Da Inspeção Elétrica à Integração Completa do Seu Ecossistema de Carga.
+              </h2>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <Button className="rounded-full h-12 px-8 text-sm font-semibold">
+                  Saiba Mais
+                </Button>
+              </a>
+            </div>
+            <div className="space-y-5 text-base sm:text-lg text-gray-400 leading-relaxed">
+              <p>
+                Conheça <strong className="text-white font-semibold">Elias Maximiano Barbo</strong>, fundador da GYNTECH ELÉTRICA MOB.
+                Em um mercado inundado por eletricistas novatos seduzidos pela tendência dos VEs, Elias traz o peso de
+                mais de <strong className="text-white font-semibold">20 anos de experiência</strong> incontestável na execução
+                rigorosa de obras e manutenções elétricas de altíssima complexidade.
+              </p>
+              <p>
+                Não nos limitamos a pendurar um carregador na parede da sua garagem — nós inspecionamos o quadro de
+                força primário, calculamos as quedas de tensão operacionais e garantimos que o sistema atue como um
+                ecossistema seguro e perfeitamente integrado à sua moradia.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Services ─────────────────────────────────────── */}
+      <section id="serviços" className="py-20 sm:py-28 md:py-32 bg-[#0f0f0f]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="max-w-3xl mb-12 md:mb-16">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-[1.08]" style={{ letterSpacing: '-0.025em' }}>
+              Especialização Modular: Soluções Para Cada Cenário de Carga — Simples
+            </h2>
+          </div>
+
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-6">
+            {services.map(({ Icon, title, desc }, i) => (
+              <div
+                key={i}
+                className="p-7 sm:p-8 rounded-3xl border border-white/5 bg-[#141414] hover:border-[#4ADE80]/30 transition-colors group"
+              >
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-[#1f1f1f] flex items-center justify-center mb-5 sm:mb-6 group-hover:bg-[#4ADE80]/10 transition-colors">
+                  <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-[#4ADE80]" />
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">{title}</h3>
+                <p className="text-gray-400 leading-relaxed text-sm sm:text-base">{desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Timeline ─────────────────────────────────────── */}
+      <section className="py-20 sm:py-28 md:py-32">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="mb-10 flex justify-between items-end border-b border-white/10 pb-6">
+            <h3 className="text-xl sm:text-2xl md:text-3xl font-bold">
+              Como Funciona — Do Primeiro Contato à Recarga
+            </h3>
+            <span className="text-[#4ADE80] hidden md:block text-sm">Processo Simplificado</span>
+          </div>
+
+          <div className="space-y-3">
+            {steps.map((step, i) => (
+              <div
+                key={i}
+                className="group grid grid-cols-[auto_1fr] md:grid-cols-12 gap-x-5 gap-y-1 items-start md:items-center p-5 sm:p-6 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
+              >
+                <div className="font-mono text-[#4ADE80] text-base md:col-span-2 row-span-2 md:row-span-1 pt-0.5 md:pt-0">{step.n}</div>
+                <div className="text-gray-500 text-xs md:text-sm md:col-span-2 order-last md:order-none col-start-2">
+                  {step.label}
+                </div>
+                <div className="text-base sm:text-lg md:text-xl font-semibold md:col-span-4 col-start-2">
+                  {step.role}
+                </div>
+                <div className="text-gray-400 text-xs sm:text-sm md:col-span-2 col-start-2 md:col-start-auto">
+                  {step.detail}
+                </div>
+                <div className="text-gray-500 text-xs sm:text-sm md:text-right md:col-span-2 col-start-2 md:col-start-auto">
+                  {step.loc}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── FAQ ──────────────────────────────────────────── */}
       <section id="faq" className="py-20 sm:py-28 md:py-32 bg-[#0f0f0f]">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
@@ -441,9 +444,6 @@ export default function HomePage() {
           </Accordion>
         </div>
       </section>
-
-      {/* ── Testimonials ─────────────────────────────────── */}
-      <Testimonials />
 
       {/* ── CTA ──────────────────────────────────────────── */}
       <section id="contato" className="py-20 sm:py-28 md:py-32">
