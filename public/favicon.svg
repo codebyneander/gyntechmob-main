@@ -1,3 +1,18 @@
-<svg width="180" height="180" viewBox="0 0 180 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="180" height="180" rx="36" fill="#FF3C00"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- Background: black rounded square -->
+  <rect width="32" height="32" rx="7" fill="#0a0a0a"/>
+  <!-- Subtle green border -->
+  <rect width="32" height="32" rx="7" fill="none" stroke="#4ADE80" stroke-width="1.2" stroke-opacity="0.35"/>
+  <!-- G letter: bold, green, centered -->
+  <text
+    x="16"
+    y="23"
+    font-family="'Inter', 'SF Pro Display', -apple-system, system-ui, sans-serif"
+    font-size="21"
+    font-weight="800"
+    fill="#4ADE80"
+    text-anchor="middle"
+    dominant-baseline="auto"
+    letter-spacing="-0.8"
+  >G</text>
 </svg>
