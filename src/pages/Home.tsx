@@ -95,7 +95,7 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#0a0a0a] text-white font-['Inter',sans-serif] selection:bg-[#4ADE80] selection:text-black">
 
       {/* ── Nav ──────────────────────────────────────────── */}
-      <nav className="sticky top-0 z-50 bg-[#0a0a0a]/85 backdrop-blur-md border-b border-white/5">
+      <nav aria-label="Navegação principal" className="sticky top-0 z-50 bg-[#0a0a0a]/85 backdrop-blur-md border-b border-white/5">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
           <a href="#" className="text-xl sm:text-2xl font-bold tracking-tighter">
             GYNTEC<span className="text-[#4ADE80]">H</span>
@@ -158,6 +158,7 @@ export default function HomePage() {
       </nav>
 
       {/* ── Hero ─────────────────────────────────────────── */}
+      <main id="main-content">
       <section className="relative overflow-hidden bg-[#0a0a0a]" style={{ minHeight: 'calc(100svh - 4rem)' }}>
         {/* Green radial glow */}
         <div
@@ -194,13 +195,29 @@ export default function HomePage() {
           className="absolute left-1/2 -translate-x-1/2 bottom-0 w-[100vw] md:w-[min(680px,62vw)]"
           style={{ zIndex: 2 }}
         >
-          <img
-            src="/elias.png"
-            alt="Elias Maximiano Barbo"
-            className="w-full h-auto object-contain select-none mask-fade-bottom"
-            style={{ filter: 'grayscale(100%) contrast(1.1) brightness(0.88)' }}
-            draggable={false}
-          />
+          <picture>
+            <source
+              type="image/avif"
+              srcSet="/elias-480.avif 480w, /elias-768.avif 768w, /elias-1024.avif 1024w"
+              sizes="(max-width: 767px) 100vw, min(680px, 62vw)"
+            />
+            <source
+              type="image/webp"
+              srcSet="/elias-480.webp 480w, /elias-768.webp 768w, /elias-1024.webp 1024w"
+              sizes="(max-width: 767px) 100vw, min(680px, 62vw)"
+            />
+            <img
+              src="/elias-768.png"
+              width={768}
+              height={773}
+              alt="Elias Maximiano Barbo"
+              className="w-full h-auto object-contain select-none mask-fade-bottom"
+              style={{ filter: 'grayscale(100%) contrast(1.1) brightness(0.88)' }}
+              draggable={false}
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
 
         {/* Tags — desktop */}
@@ -301,6 +318,10 @@ export default function HomePage() {
                   <img
                     src={project.image}
                     alt={project.title}
+                    width={600}
+                    height={450}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
@@ -396,7 +417,7 @@ export default function HomePage() {
                 className="group grid grid-cols-[auto_1fr] md:grid-cols-12 gap-x-5 gap-y-1 items-start md:items-center p-5 sm:p-6 rounded-2xl border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] transition-colors"
               >
                 <div className="font-mono text-[#4ADE80] text-base md:col-span-2 row-span-2 md:row-span-1 pt-0.5 md:pt-0">{step.n}</div>
-                <div className="text-gray-500 text-xs md:text-sm md:col-span-2 order-last md:order-none col-start-2">
+                <div className="text-gray-400 text-xs md:text-sm md:col-span-2 order-last md:order-none col-start-2">
                   {step.label}
                 </div>
                 <div className="text-base sm:text-lg md:text-xl font-semibold md:col-span-4 col-start-2">
@@ -405,7 +426,7 @@ export default function HomePage() {
                 <div className="text-gray-400 text-xs sm:text-sm md:col-span-2 col-start-2 md:col-start-auto">
                   {step.detail}
                 </div>
-                <div className="text-gray-500 text-xs sm:text-sm md:text-right md:col-span-2 col-start-2 md:col-start-auto">
+                <div className="text-gray-400 text-xs sm:text-sm md:text-right md:col-span-2 col-start-2 md:col-start-auto">
                   {step.loc}
                 </div>
               </div>
@@ -483,6 +504,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      </main>
+
       {/* ── Footer ───────────────────────────────────────── */}
       <footer className="border-t border-white/10 bg-[#050505] py-10 sm:py-12">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-5 sm:gap-6">
@@ -490,7 +513,7 @@ export default function HomePage() {
             GYNTEC<span className="text-[#4ADE80]">H</span>
           </div>
 
-          <p className="text-gray-500 text-xs sm:text-sm text-center order-last md:order-none">
+          <p className="text-gray-400 text-xs sm:text-sm text-center order-last md:order-none">
             © {new Date().getFullYear()} GynTech Elétrica Mob. Todos os direitos reservados.
           </p>
 

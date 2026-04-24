@@ -42,6 +42,7 @@ export default function PortfolioPage() {
         </div>
       </nav>
 
+      <main id="main-content">
       {/* Header */}
       <section className="pt-16 sm:pt-20 pb-10 sm:pb-12 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
@@ -82,6 +83,7 @@ export default function PortfolioPage() {
                     <iframe
                       src={`https://www.youtube.com/embed/${slot.youtubeId}`}
                       title={slot.title}
+                      loading="lazy"
                       allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                       allowFullScreen
                       className="absolute inset-0 w-full h-full"
@@ -150,13 +152,15 @@ export default function PortfolioPage() {
         </div>
       </section>
 
+      </main>
+
       {/* Footer */}
       <footer className="border-t border-white/10 bg-[#050505] py-10 sm:py-12">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col md:flex-row justify-between items-center gap-4 sm:gap-5">
           <div className="text-xl sm:text-2xl font-bold tracking-tighter">
             GYNTEC<span className="text-[#4ADE80]">H</span>
           </div>
-          <p className="text-gray-500 text-xs sm:text-sm order-last md:order-none">
+          <p className="text-gray-400 text-xs sm:text-sm order-last md:order-none">
             © {new Date().getFullYear()} GynTech Elétrica Mob. Todos os direitos reservados.
           </p>
           <div className="flex items-center gap-4 sm:gap-5 text-gray-400">

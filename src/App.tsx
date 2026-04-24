@@ -1,16 +1,20 @@
+import { lazy, Suspense } from 'react'
 import { Switch, Route, Router as WouterRouter } from 'wouter'
 import HomePage from '@/pages/Home'
-import PortfolioPage from '@/pages/Portfolio'
-import NotFound from '@/pages/not-found'
 import WhatsAppButton from '@/components/WhatsAppButton'
+
+const PortfolioPage = lazy(() => import('@/pages/Portfolio'))
+const NotFound = lazy(() => import('@/pages/not-found'))
 
 function Router() {
   return (
-    <Switch>
-      <Route path="/" component={HomePage} />
-      <Route path="/portfolio" component={PortfolioPage} />
-      <Route component={NotFound} />
-    </Switch>
+    <Suspense fallback={null}>
+      <Switch>
+        <Route path="/" component={HomePage} />
+        <Route path="/portfolio" component={PortfolioPage} />
+        <Route component={NotFound} />
+      </Switch>
+    </Suspense>
   )
 }
 

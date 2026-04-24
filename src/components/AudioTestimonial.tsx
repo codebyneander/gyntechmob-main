@@ -117,11 +117,11 @@ function AudioPlayer({ src, name, role, date, initials, waveform = WAVEFORM_1 }:
 
         <div className="flex-1 min-w-0">
           <p className="text-white font-semibold text-sm leading-tight">{name}</p>
-          <p className="text-gray-500 text-xs mt-0.5">{role}</p>
+          <p className="text-gray-400 text-xs mt-0.5">{role}</p>
         </div>
 
         <div className="flex-shrink-0 text-right">
-          <span className="text-[10px] text-gray-600 font-mono uppercase tracking-wider">{date}</span>
+          <span className="text-[10px] text-gray-400 font-mono uppercase tracking-wider">{date}</span>
         </div>
       </div>
 
@@ -186,7 +186,7 @@ function AudioPlayer({ src, name, role, date, initials, waveform = WAVEFORM_1 }:
         </div>
 
         {/* Time display */}
-        <div className="flex-shrink-0 font-mono text-xs text-gray-500 w-10 text-right tabular-nums">
+        <div className="flex-shrink-0 font-mono text-xs text-gray-400 w-10 text-right tabular-nums">
           {playing || progress > 0 ? formatTime(currentTime) : formatTime(duration)}
         </div>
       </div>
@@ -222,7 +222,7 @@ export default function Testimonials() {
               O que nossos clientes dizem
             </h2>
           </div>
-          <p className="text-gray-500 text-sm max-w-xs sm:text-right leading-relaxed">
+          <p className="text-gray-400 text-sm max-w-xs sm:text-right leading-relaxed">
             Áudios reais de clientes após a instalação do Wallbox.
           </p>
         </div>
